@@ -1,0 +1,1785 @@
+{
+  "n_raw": 13611,
+  "n": 13543,
+  "n_duplicates_removed": 68,
+  "n_features_raw": 16,
+  "features_raw": [
+    "Area",
+    "Perimeter",
+    "MajorAxisLength",
+    "MinorAxisLength",
+    "AspectRatio",
+    "Eccentricity",
+    "ConvexArea",
+    "EquivDiameter",
+    "Extent",
+    "Solidity",
+    "Roundness",
+    "Compactness",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "ShapeFactor3",
+    "ShapeFactor4"
+  ],
+  "missing": 0,
+  "classes": [
+    {
+      "class": "DERMASON",
+      "n": 3546,
+      "share": 0.2618326810898619
+    },
+    {
+      "class": "SIRA",
+      "n": 2636,
+      "share": 0.19463929705382854
+    },
+    {
+      "class": "SEKER",
+      "n": 2027,
+      "share": 0.14967141696817543
+    },
+    {
+      "class": "HOROZ",
+      "n": 1860,
+      "share": 0.13734032341431
+    },
+    {
+      "class": "CALI",
+      "n": 1630,
+      "share": 0.12035738019641143
+    },
+    {
+      "class": "BARBUNYA",
+      "n": 1322,
+      "share": 0.0976150040611386
+    },
+    {
+      "class": "BOMBAY",
+      "n": 522,
+      "share": 0.03854389721627409
+    }
+  ],
+  "sturges_bins": 15,
+  "alpha": 0.05,
+  "descriptive": [
+    {
+      "feature": "Area",
+      "n": 13543,
+      "mean": 53048.46038543897,
+      "std": 29392.43832413703,
+      "min": 20420.0,
+      "q1": 36282.5,
+      "median": 44580.0,
+      "q3": 61382.0,
+      "max": 254616.0,
+      "skew": 2.94713560932239,
+      "kurtosis_excess": 10.741452399025517
+    },
+    {
+      "feature": "Perimeter",
+      "n": 13543,
+      "mean": 854.9934058923428,
+      "std": 214.72268354304862,
+      "min": 524.736,
+      "q1": 703.23,
+      "median": 793.896,
+      "q3": 977.1465000000001,
+      "max": 1985.37,
+      "skew": 1.6280182896188347,
+      "kurtosis_excess": 3.5763878229154287
+    },
+    {
+      "feature": "MajorAxisLength",
+      "n": 13543,
+      "mean": 319.89560224022006,
+      "std": 85.80926003390789,
+      "min": 183.601165,
+      "q1": 253.08680635000002,
+      "median": 296.4045889,
+      "q3": 376.31248875,
+      "max": 738.8601535,
+      "skew": 1.365812880886765,
+      "kurtosis_excess": 2.5437364921170023
+    },
+    {
+      "feature": "MinorAxisLength",
+      "n": 13543,
+      "mean": 202.36532072404933,
+      "std": 45.05163174744849,
+      "min": 122.5126535,
+      "q1": 175.8863571,
+      "median": 192.4911168,
+      "q3": 217.24540345,
+      "max": 460.1984968,
+      "skew": 2.232013446441168,
+      "kurtosis_excess": 6.609853520999117
+    },
+    {
+      "feature": "AspectRatio",
+      "n": 13543,
+      "mean": 1.5810750385186443,
+      "std": 0.2452452699368286,
+      "min": 1.024867596,
+      "q1": 1.4306615850000002,
+      "median": 1.549860252,
+      "q3": 1.70391579,
+      "max": 2.430306447,
+      "skew": 0.5890446140127569,
+      "kurtosis_excess": 0.15475330730524695
+    },
+    {
+      "feature": "Eccentricity",
+      "n": 13543,
+      "mean": 0.7503150398336411,
+      "std": 0.09185780580884981,
+      "min": 0.218951263,
+      "q1": 0.715143836,
+      "median": 0.76399728,
+      "q3": 0.809671415,
+      "max": 0.911422968,
+      "skew": -1.064931601468179,
+      "kurtosis_excess": 1.3958246241448284
+    },
+    {
+      "feature": "ConvexArea",
+      "n": 13543,
+      "mean": 53767.98670900096,
+      "std": 29844.248525111547,
+      "min": 20684.0,
+      "q1": 36673.0,
+      "median": 45122.0,
+      "q3": 62360.0,
+      "max": 263261.0,
+      "skew": 2.936102309274981,
+      "kurtosis_excess": 10.684789549820568
+    },
+    {
+      "feature": "EquivDiameter",
+      "n": 13543,
+      "mean": 253.0340943763273,
+      "std": 59.30770906344931,
+      "min": 161.2437642,
+      "q1": 214.9332771,
+      "median": 238.2457112,
+      "q3": 279.56035055,
+      "max": 569.3743583,
+      "skew": 1.9473028025026582,
+      "kurtosis_excess": 5.164732028172722
+    },
+    {
+      "feature": "Extent",
+      "n": 13543,
+      "mean": 0.7498294482518644,
+      "std": 0.04893927702539597,
+      "min": 0.555314717,
+      "q1": 0.7187351445,
+      "median": 0.759903152,
+      "q3": 0.7868487995,
+      "max": 0.866194641,
+      "skew": -0.8956552951423321,
+      "kurtosis_excess": 0.6523104625617906
+    },
+    {
+      "feature": "Solidity",
+      "n": 13543,
+      "mean": 0.9871519229184819,
+      "std": 0.004650065529169004,
+      "min": 0.919246157,
+      "q1": 0.9856782715000001,
+      "median": 0.98828755,
+      "q3": 0.990018726,
+      "max": 0.9946775,
+      "skew": -2.5468767954965523,
+      "kurtosis_excess": 12.832291098338928
+    },
+    {
+      "feature": "Roundness",
+      "n": 13543,
+      "mean": 0.8736714768990622,
+      "std": 0.059393109235054586,
+      "min": 0.489618256,
+      "q1": 0.8334095265,
+      "median": 0.883489859,
+      "q3": 0.9170309750000001,
+      "max": 0.9906854,
+      "skew": -0.6487254761023966,
+      "kurtosis_excess": 0.4146592160595226
+    },
+    {
+      "feature": "Compactness",
+      "n": 13543,
+      "mean": 0.800352046819464,
+      "std": 0.06146423846431471,
+      "min": 0.640576759,
+      "q1": 0.7632281475,
+      "median": 0.80151371,
+      "q3": 0.834470209,
+      "max": 0.987302969,
+      "skew": 0.03630899530626353,
+      "kurtosis_excess": -0.20468616320593247
+    },
+    {
+      "feature": "ShapeFactor1",
+      "n": 13543,
+      "mean": 0.006561215793472643,
+      "std": 0.0011296361048016355,
+      "min": 0.002778013,
+      "q1": 0.005893089,
+      "median": 0.006643326,
+      "q3": 0.0072703455,
+      "max": 0.010451169,
+      "skew": -0.5304266218171501,
+      "kurtosis_excess": 0.704103353705432
+    },
+    {
+      "feature": "ShapeFactor2",
+      "n": 13543,
+      "mean": 0.001719229327180093,
+      "std": 0.000595473672105678,
+      "min": 0.000564169,
+      "q1": 0.001158441,
+      "median": 0.001700415,
+      "q3": 0.0021727965,
+      "max": 0.003664972,
+      "skew": 0.29433218975428227,
+      "kurtosis_excess": -0.8584731659381184
+    },
+    {
+      "feature": "ShapeFactor3",
+      "n": 13543,
+      "mean": 0.6443409725127373,
+      "std": 0.09865302617868266,
+      "min": 0.410338584,
+      "q1": 0.582517205,
+      "median": 0.642424227,
+      "q3": 0.6963405300000001,
+      "max": 0.974767153,
+      "skew": 0.24276656935543292,
+      "kurtosis_excess": -0.12972413116883574
+    },
+    {
+      "feature": "ShapeFactor4",
+      "n": 13543,
+      "mean": 0.9950784824186666,
+      "std": 0.004346768072418542,
+      "min": 0.947687403,
+      "q1": 0.9937199045,
+      "median": 0.996393475,
+      "q3": 0.997891367,
+      "max": 0.99973253,
+      "skew": -2.7601250282505374,
+      "kurtosis_excess": 13.135245963188474
+    }
+  ],
+  "normality": [
+    {
+      "feature": "Area",
+      "skew": 2.94713560932239,
+      "kurtosis_excess": 10.741452399025517,
+      "jarque_bera": 84654.38908950788,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.6726632815958127,
+      "shapiro_p": 6.435672299092038e-30,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 551,
+      "iqr_outlier_share": 0.04068522483940043,
+      "shapiro_w_full": 0.6968631157738916,
+      "shapiro_p_full": 3.0332146727085882e-93,
+      "dagostino_k2": 8458.985721221728,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "Perimeter",
+      "skew": 1.6280182896188347,
+      "kurtosis_excess": 3.5763878229154287,
+      "jarque_bera": 13191.653192461328,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.8530745464958381,
+      "shapiro_p": 3.424190256698763e-21,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 500,
+      "iqr_outlier_share": 0.03691944177804032,
+      "shapiro_w_full": 0.8647294450565264,
+      "shapiro_p_full": 6.874066969026425e-75,
+      "dagostino_k2": 4256.239857115754,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "MajorAxisLength",
+      "skew": 1.365812880886765,
+      "kurtosis_excess": 2.5437364921170023,
+      "jarque_bera": 7857.023709641868,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.8781259813494896,
+      "shapiro_p": 2.1946813974192837e-19,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 379,
+      "iqr_outlier_share": 0.02798493686775456,
+      "shapiro_w_full": 0.8864307896938745,
+      "shapiro_p_full": 3.5021210110426684e-71,
+      "dagostino_k2": 3309.291363719804,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "MinorAxisLength",
+      "skew": 2.232013446441168,
+      "kurtosis_excess": 6.609853520999117,
+      "jarque_bera": 35874.94454989877,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.7868013085362273,
+      "shapiro_p": 4.760174083505786e-25,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 567,
+      "iqr_outlier_share": 0.04186664697629772,
+      "shapiro_w_full": 0.7992093376452094,
+      "shapiro_p_full": 1.2844655781036721e-83,
+      "dagostino_k2": 6339.486688730029,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "AspectRatio",
+      "skew": 0.5890446140127569,
+      "kurtosis_excess": 0.15475330730524695,
+      "jarque_bera": 796.4304454740964,
+      "jarque_bera_p": 1.1411064374918156e-173,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9683811800650851,
+      "shapiro_p": 6.6043525764017e-09,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 485,
+      "iqr_outlier_share": 0.035811858524699106,
+      "shapiro_w_full": 0.9678138672015825,
+      "shapiro_p_full": 2.6481176842277795e-47,
+      "dagostino_k2": 688.3536906339609,
+      "dagostino_p": 3.356566686697343e-150,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "Eccentricity",
+      "skew": -1.064931601468179,
+      "kurtosis_excess": 1.3958246241448284,
+      "jarque_bera": 3657.1542829061673,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9301545614286842,
+      "shapiro_p": 1.6185783163919465e-14,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 833,
+      "iqr_outlier_share": 0.061507790002215165,
+      "shapiro_w_full": 0.9309039342209302,
+      "shapiro_p_full": 3.5715327330536165e-61,
+      "dagostino_k2": 2170.4651954813057,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "ConvexArea",
+      "skew": 2.936102309274981,
+      "kurtosis_excess": 10.684789549820568,
+      "jarque_bera": 83823.34877573026,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.6737289747599795,
+      "shapiro_p": 7.036430640136986e-30,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 549,
+      "iqr_outlier_share": 0.040537547072288266,
+      "shapiro_w_full": 0.698269229936572,
+      "shapiro_p_full": 3.922353469256459e-93,
+      "dagostino_k2": 8430.145892548164,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "EquivDiameter",
+      "skew": 1.9473028025026582,
+      "kurtosis_excess": 5.164732028172722,
+      "jarque_bera": 23595.73491457832,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.8160603294025428,
+      "shapiro_p": 1.7705615712591188e-23,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 526,
+      "iqr_outlier_share": 0.03883925275049841,
+      "shapiro_w_full": 0.833619625573879,
+      "shapiro_p_full": 2.1097638295197202e-79,
+      "dagostino_k2": 5403.0889077134725,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "Extent",
+      "skew": -0.8956552951423321,
+      "kurtosis_excess": 0.6523104625617906,
+      "jarque_bera": 2049.9024209520667,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9555430632782003,
+      "shapiro_p": 3.949887401801241e-11,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 271,
+      "iqr_outlier_share": 0.020010337443697852,
+      "shapiro_w_full": 0.9456250120700517,
+      "shapiro_p_full": 1.2606648467714477e-56,
+      "dagostino_k2": 1495.339884579187,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "Solidity",
+      "skew": -2.5468767954965523,
+      "kurtosis_excess": 12.832291098338928,
+      "jarque_bera": 107483.65511781744,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.804997722678954,
+      "shapiro_p": 4.297705071670678e-24,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 774,
+      "iqr_outlier_share": 0.05715129587240641,
+      "shapiro_w_full": 0.8103696832720997,
+      "shapiro_p_full": 2.5286933927996783e-82,
+      "dagostino_k2": 7887.293625785727,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "Roundness",
+      "skew": -0.6487254761023966,
+      "kurtosis_excess": 0.4146592160595226,
+      "jarque_bera": 1046.4531478655188,
+      "jarque_bera_p": 5.828893976231928e-228,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9685704369881485,
+      "shapiro_p": 7.185387310287364e-09,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 98,
+      "iqr_outlier_share": 0.007236210588495902,
+      "shapiro_w_full": 0.9686805050064276,
+      "shapiro_p_full": 7.664671719988192e-47,
+      "dagostino_k2": 867.0352459110331,
+      "dagostino_p": 5.3172679082387e-189,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "Compactness",
+      "skew": 0.03630899530626353,
+      "kurtosis_excess": -0.20468616320593247,
+      "jarque_bera": 26.701821428496615,
+      "jarque_bera_p": 1.5913772618488245e-06,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9885181363232957,
+      "shapiro_p": 0.0005805056297509162,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 124,
+      "iqr_outlier_share": 0.009156021560953999,
+      "shapiro_w_full": 0.9891301917846711,
+      "shapiro_p_full": 9.402245910940632e-31,
+      "dagostino_k2": 32.24971580881347,
+      "dagostino_p": 9.932605591369759e-08,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "ShapeFactor1",
+      "skew": -0.5304266218171501,
+      "kurtosis_excess": 0.704103353705432,
+      "jarque_bera": 914.1143974228075,
+      "jarque_bera_p": 3.181124639252241e-199,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9718610867580559,
+      "shapiro_p": 3.2757299724420156e-08,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 533,
+      "iqr_outlier_share": 0.03935612493539098,
+      "shapiro_w_full": 0.9760676897271872,
+      "shapiro_p_full": 2.0326504839242035e-42,
+      "dagostino_k2": 720.0112517377386,
+      "dagostino_p": 4.482736703311491e-157,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "ShapeFactor2",
+      "skew": 0.29433218975428227,
+      "kurtosis_excess": -0.8584731659381184,
+      "jarque_bera": 611.4899665230209,
+      "jarque_bera_p": 1.6468001577371319e-133,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9653372596006421,
+      "shapiro_p": 1.77087681293235e-09,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 0,
+      "iqr_outlier_share": 0.0,
+      "shapiro_w_full": 0.9654174264319886,
+      "shapiro_p_full": 1.575300271613965e-48,
+      "dagostino_k2": 1706.089076819198,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "ShapeFactor3",
+      "skew": 0.24276656935543292,
+      "kurtosis_excess": -0.12972413116883574,
+      "jarque_bera": 142.55205303393993,
+      "jarque_bera_p": 1.1097240333894489e-31,
+      "shapiro_n": 500,
+      "shapiro_w": 0.9855510222882876,
+      "shapiro_p": 7.210771599110928e-05,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 202,
+      "iqr_outlier_share": 0.014915454478328288,
+      "shapiro_w_full": 0.9858953118997018,
+      "shapiro_p_full": 2.183227529091461e-34,
+      "dagostino_k2": 140.15713088735723,
+      "dagostino_p": 3.675070951969518e-31,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    },
+    {
+      "feature": "ShapeFactor4",
+      "skew": -2.7601250282505374,
+      "kurtosis_excess": 13.135245963188474,
+      "jarque_bera": 114473.39403467948,
+      "jarque_bera_p": 0.0,
+      "shapiro_n": 500,
+      "shapiro_w": 0.811281176367359,
+      "shapiro_p": 9.53030086918339e-24,
+      "normal_jb": false,
+      "normal_shapiro": false,
+      "iqr_outliers": 760,
+      "iqr_outlier_share": 0.05611755150262128,
+      "shapiro_w_full": 0.7632535466831023,
+      "shapiro_p_full": 2.104668482685187e-87,
+      "dagostino_k2": 8358.00934205793,
+      "dagostino_p": 0.0,
+      "normal_shapiro_full": false,
+      "normal_dagostino": false
+    }
+  ],
+  "outliers": {
+    "rule": "Tukey 1.5 IQR",
+    "n_any": 3004,
+    "share_any": 0.22181200620246622,
+    "by_class": [
+      {
+        "class": "BOMBAY",
+        "n": 522,
+        "n_outlier": 522,
+        "share_outlier": 1.0,
+        "share_clean": 0.0
+      },
+      {
+        "class": "HOROZ",
+        "n": 1860,
+        "n_outlier": 851,
+        "share_outlier": 0.4575268817204301,
+        "share_clean": 0.5424731182795699
+      },
+      {
+        "class": "SEKER",
+        "n": 2027,
+        "n_outlier": 830,
+        "share_outlier": 0.4094721262950173,
+        "share_clean": 0.5905278737049827
+      },
+      {
+        "class": "CALI",
+        "n": 1630,
+        "n_outlier": 408,
+        "share_outlier": 0.25030674846625767,
+        "share_clean": 0.7496932515337423
+      },
+      {
+        "class": "BARBUNYA",
+        "n": 1322,
+        "n_outlier": 256,
+        "share_outlier": 0.19364599092284418,
+        "share_clean": 0.8063540090771558
+      },
+      {
+        "class": "DERMASON",
+        "n": 3546,
+        "n_outlier": 83,
+        "share_outlier": 0.023406655386350818,
+        "share_clean": 0.9765933446136492
+      },
+      {
+        "class": "SIRA",
+        "n": 2636,
+        "n_outlier": 54,
+        "share_outlier": 0.0204855842185129,
+        "share_clean": 0.9795144157814871
+      }
+    ]
+  },
+  "anova": [
+    {
+      "feature": "Area",
+      "levene_p": 0.0,
+      "F": 29014.842133836988,
+      "H": 11676.602786467358,
+      "kruskal_p": 0.0,
+      "eta2": 0.9278561162393875,
+      "effect": "сильный"
+    },
+    {
+      "feature": "ConvexArea",
+      "levene_p": 0.0,
+      "F": 28960.448912058484,
+      "H": 11697.03274253236,
+      "kruskal_p": 0.0,
+      "eta2": 0.9277304088509398,
+      "effect": "сильный"
+    },
+    {
+      "feature": "EquivDiameter",
+      "levene_p": 5.052247089088094e-286,
+      "F": 25488.17757293695,
+      "H": 11676.602786467358,
+      "kruskal_p": 0.0,
+      "eta2": 0.9186856415523876,
+      "effect": "сильный"
+    },
+    {
+      "feature": "Perimeter",
+      "levene_p": 0.0,
+      "F": 24327.01623602787,
+      "H": 11829.55184829037,
+      "kruskal_p": 0.0,
+      "eta2": 0.9151337839179271,
+      "effect": "сильный"
+    },
+    {
+      "feature": "MinorAxisLength",
+      "levene_p": 1.3836741962376e-310,
+      "F": 22431.93395490046,
+      "H": 11100.432389701971,
+      "kruskal_p": 0.0,
+      "eta2": 0.9086193278011342,
+      "effect": "сильный"
+    },
+    {
+      "feature": "MajorAxisLength",
+      "levene_p": 0.0,
+      "F": 21631.470328196177,
+      "H": 11616.963737699967,
+      "kruskal_p": 0.0,
+      "eta2": 0.9055571825310833,
+      "effect": "сильный"
+    },
+    {
+      "feature": "ShapeFactor2",
+      "levene_p": 0.0,
+      "F": 12203.839831242609,
+      "H": 11713.846577711678,
+      "kruskal_p": 0.0,
+      "eta2": 0.8439816743249412,
+      "effect": "сильный"
+    },
+    {
+      "feature": "ShapeFactor1",
+      "levene_p": 0.0,
+      "F": 12101.100824687137,
+      "H": 11127.450721897183,
+      "kruskal_p": 0.0,
+      "eta2": 0.8428652116086846,
+      "effect": "сильный"
+    },
+    {
+      "feature": "AspectRatio",
+      "levene_p": 1.437720436288566e-136,
+      "F": 10198.16658614901,
+      "H": 10089.795725030977,
+      "kruskal_p": 0.0,
+      "eta2": 0.8188558034458104,
+      "effect": "сильный"
+    },
+    {
+      "feature": "Compactness",
+      "levene_p": 3.5280447706494007e-78,
+      "F": 9991.054243812358,
+      "H": 10170.282844473608,
+      "kruskal_p": 0.0,
+      "eta2": 0.8157924383212549,
+      "effect": "сильный"
+    },
+    {
+      "feature": "ShapeFactor3",
+      "levene_p": 2.0927278475408623e-130,
+      "F": 9734.662089920213,
+      "H": 10170.282844473608,
+      "kruskal_p": 0.0,
+      "eta2": 0.8118535921468019,
+      "effect": "сильный"
+    },
+    {
+      "feature": "Eccentricity",
+      "levene_p": 0.0,
+      "F": 8159.780050845772,
+      "H": 10089.795725030977,
+      "kruskal_p": 0.0,
+      "eta2": 0.7834055645388927,
+      "effect": "сильный"
+    },
+    {
+      "feature": "Roundness",
+      "levene_p": 8.230459313912391e-177,
+      "F": 6069.847237501536,
+      "H": 10480.890577439557,
+      "kruskal_p": 0.0,
+      "eta2": 0.7290365850290341,
+      "effect": "сильный"
+    },
+    {
+      "feature": "ShapeFactor4",
+      "levene_p": 0.0,
+      "F": 1263.0799673877734,
+      "H": 7010.569644452927,
+      "kruskal_p": 0.0,
+      "eta2": 0.3589233490267524,
+      "effect": "сильный"
+    },
+    {
+      "feature": "Solidity",
+      "levene_p": 1.776408088204339e-263,
+      "F": 633.4017760644448,
+      "H": 4022.2801385431007,
+      "kruskal_p": 0.0,
+      "eta2": 0.21921554188533712,
+      "effect": "сильный"
+    },
+    {
+      "feature": "Extent",
+      "levene_p": 0.0,
+      "F": 427.25315288406046,
+      "H": 1156.8557763747046,
+      "kruskal_p": 1.0397527258171134e-246,
+      "eta2": 0.15922953539617865,
+      "effect": "сильный"
+    }
+  ],
+  "corr_threshold": 0.9,
+  "corr_pair_threshold": 0.85,
+  "corr_pairs_total": 29,
+  "corr_pairs": [
+    {
+      "feature_1": "Area",
+      "feature_2": "EquivDiameter",
+      "pearson": 0.984997974051189,
+      "spearman": 1.0
+    },
+    {
+      "feature_1": "AspectRatio",
+      "feature_2": "Eccentricity",
+      "pearson": 0.9241851694230637,
+      "spearman": 1.0
+    },
+    {
+      "feature_1": "Compactness",
+      "feature_2": "ShapeFactor3",
+      "pearson": 0.9986840922910339,
+      "spearman": 1.0
+    },
+    {
+      "feature_1": "Area",
+      "feature_2": "ConvexArea",
+      "pearson": 0.9999396020129335,
+      "spearman": 0.9999310250696709
+    },
+    {
+      "feature_1": "ConvexArea",
+      "feature_2": "EquivDiameter",
+      "pearson": 0.9852554530445864,
+      "spearman": 0.9999310250696709
+    },
+    {
+      "feature_1": "AspectRatio",
+      "feature_2": "Compactness",
+      "pearson": -0.9876441181225446,
+      "spearman": -0.9997031652874864
+    },
+    {
+      "feature_1": "AspectRatio",
+      "feature_2": "ShapeFactor3",
+      "pearson": -0.9785281320756114,
+      "spearman": -0.9997031652874864
+    },
+    {
+      "feature_1": "Eccentricity",
+      "feature_2": "Compactness",
+      "pearson": -0.9703075875334095,
+      "spearman": -0.9997031652874864
+    },
+    {
+      "feature_1": "Eccentricity",
+      "feature_2": "ShapeFactor3",
+      "pearson": -0.9810582199319864,
+      "spearman": -0.9997031652874864
+    },
+    {
+      "feature_1": "MinorAxisLength",
+      "feature_2": "ShapeFactor1",
+      "pearson": -0.94719449060842,
+      "spearman": -0.9994935250082516
+    },
+    {
+      "feature_1": "Perimeter",
+      "feature_2": "ConvexArea",
+      "pearson": 0.9678709405577619,
+      "spearman": 0.9925466866843451
+    },
+    {
+      "feature_1": "Area",
+      "feature_2": "Perimeter",
+      "pearson": 0.9669077355644935,
+      "spearman": 0.9916844983306581
+    },
+    {
+      "feature_1": "Perimeter",
+      "feature_2": "EquivDiameter",
+      "pearson": 0.9914526639655251,
+      "spearman": 0.9916844983306581
+    },
+    {
+      "feature_1": "Perimeter",
+      "feature_2": "MajorAxisLength",
+      "pearson": 0.9775607230164717,
+      "spearman": 0.9715063506026771
+    },
+    {
+      "feature_1": "MajorAxisLength",
+      "feature_2": "ConvexArea",
+      "pearson": 0.9333921554689094,
+      "spearman": 0.9560661916310667
+    },
+    {
+      "feature_1": "Area",
+      "feature_2": "MajorAxisLength",
+      "pearson": 0.932622942565568,
+      "spearman": 0.9553869296413587
+    }
+  ],
+  "kept": [
+    "Area",
+    "Compactness",
+    "Extent",
+    "Solidity",
+    "ShapeFactor4",
+    "ShapeFactor1",
+    "ShapeFactor2",
+    "Roundness"
+  ],
+  "dropped": [
+    {
+      "feature": "MinorAxisLength",
+      "partner": "Area",
+      "abs_corr": 0.952040949892131
+    },
+    {
+      "feature": "MajorAxisLength",
+      "partner": "Area",
+      "abs_corr": 0.932622942565568
+    },
+    {
+      "feature": "Eccentricity",
+      "partner": "Compactness",
+      "abs_corr": 0.9703075875334093
+    },
+    {
+      "feature": "Perimeter",
+      "partner": "Area",
+      "abs_corr": 0.9669077355644935
+    },
+    {
+      "feature": "EquivDiameter",
+      "partner": "Area",
+      "abs_corr": 0.984997974051189
+    },
+    {
+      "feature": "ConvexArea",
+      "partner": "Area",
+      "abs_corr": 0.9999396020129335
+    },
+    {
+      "feature": "ShapeFactor3",
+      "partner": "Compactness",
+      "abs_corr": 0.9986840922910339
+    },
+    {
+      "feature": "AspectRatio",
+      "partner": "Compactness",
+      "abs_corr": 0.9876441181225444
+    }
+  ],
+  "kept_ru": {
+    "Area": "площадь зерна, пиксели",
+    "Compactness": "компактность, эквивалентный диаметр / главная ось",
+    "Extent": "доля площади зерна в ограничивающем прямоугольнике",
+    "Solidity": "отношение площади зерна к площади выпуклой оболочки",
+    "ShapeFactor4": "форм-фактор 4",
+    "ShapeFactor1": "форм-фактор 1, главная ось / площадь",
+    "ShapeFactor2": "форм-фактор 2, малая ось / площадь",
+    "Roundness": "округлость, 4πS / P²"
+  },
+  "scaler": [
+    {
+      "feature": "Area",
+      "mean": 53048.46038543897,
+      "std": 29391.35315168926
+    },
+    {
+      "feature": "Compactness",
+      "mean": 0.800352046819464,
+      "std": 0.061461969197050485
+    },
+    {
+      "feature": "Extent",
+      "mean": 0.7498294482518644,
+      "std": 0.04893747018125272
+    },
+    {
+      "feature": "Solidity",
+      "mean": 0.9871519229184819,
+      "std": 0.004649893848176194
+    },
+    {
+      "feature": "ShapeFactor4",
+      "mean": 0.9950784824186666,
+      "std": 0.004346607589205239
+    },
+    {
+      "feature": "ShapeFactor1",
+      "mean": 0.006561215793472643,
+      "std": 0.001129594398497333
+    },
+    {
+      "feature": "ShapeFactor2",
+      "mean": 0.001719229327180093,
+      "std": 0.0005954516871442666
+    },
+    {
+      "feature": "Roundness",
+      "mean": 0.8736714768990622,
+      "std": 0.05939091643413693
+    }
+  ],
+  "pca_variance_ratio": [
+    0.4894868149998364,
+    0.2145956487768714,
+    0.12821447094445476,
+    0.08817974749829077,
+    0.05280189089389864,
+    0.016337627379281232,
+    0.009444226755672441,
+    0.0009395727516943627
+  ],
+  "pca_loadings": [
+    {
+      "feature": "Площадь",
+      "ГК1": -0.3288394896945298,
+      "ГК2": -0.5226690530389569
+    },
+    {
+      "feature": "Компактность",
+      "ГК1": 0.3978898331025389,
+      "ГК2": -0.2885472155009449
+    },
+    {
+      "feature": "Заполненность",
+      "ГК1": 0.15982228225429224,
+      "ГК2": -0.438954244993351
+    },
+    {
+      "feature": "Солидность",
+      "ГК1": 0.32222692270975944,
+      "ГК2": -0.16630510936147663
+    },
+    {
+      "feature": "Форм-фактор 4",
+      "ГК1": 0.3691393716811455,
+      "ГК2": -0.06395025982367056
+    },
+    {
+      "feature": "Форм-фактор 1",
+      "ГК1": 0.24658657326052724,
+      "ГК2": 0.6171505917599523
+    },
+    {
+      "feature": "Форм-фактор 2",
+      "ГК1": 0.4660124141347612,
+      "ГК2": 0.045154356017117134
+    },
+    {
+      "feature": "Округлость",
+      "ГК1": 0.4358193836233926,
+      "ГК2": -0.1903048667693494
+    }
+  ],
+  "categorized_axes": {
+    "x": "Roundness",
+    "y": "Compactness"
+  },
+  "k_scan": [
+    {
+      "k": 2,
+      "inertia": 69024.50104660352,
+      "silhouette": 0.35440697831365436,
+      "davies_bouldin": 1.204325603701031,
+      "calinski_harabasz": 7713.57126616201
+    },
+    {
+      "k": 3,
+      "inertia": 58384.13623215267,
+      "silhouette": 0.3663312121264468,
+      "davies_bouldin": 1.0733550548592694,
+      "calinski_harabasz": 5793.160381247173
+    },
+    {
+      "k": 4,
+      "inertia": 50765.2969350648,
+      "silhouette": 0.30490265100826797,
+      "davies_bouldin": 1.3781512706719243,
+      "calinski_harabasz": 5118.756240029902
+    },
+    {
+      "k": 5,
+      "inertia": 43676.71375240316,
+      "silhouette": 0.2702142759853472,
+      "davies_bouldin": 1.3083582291865874,
+      "calinski_harabasz": 5011.071678720474
+    },
+    {
+      "k": 6,
+      "inertia": 36820.20501643578,
+      "silhouette": 0.287126267706207,
+      "davies_bouldin": 1.142629501114713,
+      "calinski_harabasz": 5259.1653998512575
+    },
+    {
+      "k": 7,
+      "inertia": 33684.40370890734,
+      "silhouette": 0.2923113415480875,
+      "davies_bouldin": 1.1773573202746879,
+      "calinski_harabasz": 5000.3199616735965
+    },
+    {
+      "k": 8,
+      "inertia": 30863.9829155509,
+      "silhouette": 0.2715292093003532,
+      "davies_bouldin": 1.2658440043253818,
+      "calinski_harabasz": 4854.057149883448
+    },
+    {
+      "k": 9,
+      "inertia": 28730.299831139237,
+      "silhouette": 0.27306171879043767,
+      "davies_bouldin": 1.197601980760398,
+      "calinski_harabasz": 4687.974473646833
+    },
+    {
+      "k": 10,
+      "inertia": 26681.343822793293,
+      "silhouette": 0.27701165357177465,
+      "davies_bouldin": 1.1683553780860751,
+      "calinski_harabasz": 4602.236602501683
+    }
+  ],
+  "k_selection": {
+    "k": 3,
+    "knee_k": 6,
+    "best_silhouette_k": 3,
+    "reason": "максимум среднего силуэта"
+  },
+  "k": 3,
+  "silhouette_sample_n": 3000,
+  "hier_sample_n": 2000,
+  "hier_seconds": 0.11336689998279326,
+  "km_quality": {
+    "n": 13543,
+    "silhouette": 0.3663312121264468,
+    "davies_bouldin": 1.0733550548592694,
+    "calinski_harabasz": 5793.160381247173,
+    "mean_compactness": 1.8817048775220853,
+    "min_centroid_distance": 3.320185621480917,
+    "mean_centroid_distance": 4.78008092486903
+  },
+  "km_sub_quality": {
+    "n": 2000,
+    "silhouette": 0.36884586946109427,
+    "davies_bouldin": 1.0507644306712483,
+    "calinski_harabasz": 877.886550789411,
+    "mean_compactness": 1.8831592433602813,
+    "min_centroid_distance": 3.363014785983783,
+    "mean_centroid_distance": 4.895669561870785
+  },
+  "hier_quality": {
+    "n": 2000,
+    "silhouette": 0.3650839584540505,
+    "davies_bouldin": 1.1066191942199053,
+    "calinski_harabasz": 799.2707233638245,
+    "mean_compactness": 1.9223570871335747,
+    "min_centroid_distance": 3.3168537809550553,
+    "mean_centroid_distance": 4.806215990618562
+  },
+  "km_compact": [
+    {
+      "cluster": 1,
+      "n": 525,
+      "share": 0.03876541386694233,
+      "mean_distance_to_center": 1.8047530835727468,
+      "median_distance_to_center": 1.6346730810155081,
+      "max_distance_to_center": 8.599551368512724
+    },
+    {
+      "cluster": 2,
+      "n": 5506,
+      "share": 0.40655689285978,
+      "mean_distance_to_center": 2.3407186574370864,
+      "median_distance_to_center": 2.146875656766235,
+      "max_distance_to_center": 17.775752635117023
+    },
+    {
+      "cluster": 3,
+      "n": 7512,
+      "share": 0.5546776932732778,
+      "mean_distance_to_center": 1.550643884392613,
+      "median_distance_to_center": 1.5133111738701932,
+      "max_distance_to_center": 5.417493909438089
+    }
+  ],
+  "hier_compact": [
+    {
+      "cluster": 1,
+      "n": 76,
+      "share": 0.038,
+      "mean_distance_to_center": 1.7966850837388768,
+      "median_distance_to_center": 1.512830057023415,
+      "max_distance_to_center": 5.868748642846205
+    },
+    {
+      "cluster": 2,
+      "n": 724,
+      "share": 0.362,
+      "mean_distance_to_center": 2.3987936698652006,
+      "median_distance_to_center": 2.2100252380719763,
+      "max_distance_to_center": 10.23551093766861
+    },
+    {
+      "cluster": 3,
+      "n": 1200,
+      "share": 0.6,
+      "mean_distance_to_center": 1.6428662424338247,
+      "median_distance_to_center": 1.5976039304650957,
+      "max_distance_to_center": 4.637035846450111
+    }
+  ],
+  "km_centroid_distances": {
+    "Кластер 1": {
+      "Кластер 1": NaN,
+      "Кластер 2": 4.7323,
+      "Кластер 3": 6.2878
+    },
+    "Кластер 2": {
+      "Кластер 1": 4.7323,
+      "Кластер 2": NaN,
+      "Кластер 3": 3.3202
+    },
+    "Кластер 3": {
+      "Кластер 1": 6.2878,
+      "Кластер 2": 3.3202,
+      "Кластер 3": NaN
+    }
+  },
+  "hier_centroid_distances": {
+    "Кластер 1": {
+      "Кластер 1": 0.0,
+      "Кластер 2": 4.7524,
+      "Кластер 3": 6.3494
+    },
+    "Кластер 2": {
+      "Кластер 1": 4.7524,
+      "Кластер 2": 0.0,
+      "Кластер 3": 3.3169
+    },
+    "Кластер 3": {
+      "Кластер 1": 6.3494,
+      "Кластер 2": 3.3169,
+      "Кластер 3": 0.0
+    }
+  },
+  "sil_by_cluster": [
+    {
+      "cluster": 1,
+      "silhouette": 0.5479186117850536,
+      "n_in_silhouette_sample": 126
+    },
+    {
+      "cluster": 2,
+      "silhouette": 0.200934473581445,
+      "n_in_silhouette_sample": 1239
+    },
+    {
+      "cluster": 3,
+      "silhouette": 0.4776746657657573,
+      "n_in_silhouette_sample": 1635
+    }
+  ],
+  "centers_std": [
+    {
+      "cluster": 1,
+      "Area": 4.085840386116999,
+      "Compactness": -0.12553536916561467,
+      "Extent": 0.5463025126237654,
+      "Solidity": -0.055535316813082845,
+      "ShapeFactor4": -0.7443515238208323,
+      "ShapeFactor1": -2.7571863784504167,
+      "ShapeFactor2": -1.4673236106716405,
+      "Roundness": -0.1579779005421362
+    },
+    {
+      "cluster": 2,
+      "Area": 0.3292290757940293,
+      "Compactness": -0.8046402804727442,
+      "Extent": -0.3492780940943066,
+      "Solidity": -0.562796371498903,
+      "ShapeFactor4": -0.5927168779661816,
+      "ShapeFactor1": -0.3585461622178036,
+      "ShapeFactor2": -0.8569646858430163,
+      "Roundness": -0.9406781288611812
+    },
+    {
+      "cluster": 3,
+      "Area": -0.5268638836572617,
+      "Compactness": 0.5985430581862159,
+      "Extent": 0.21782699240625555,
+      "Solidity": 0.4163888262513127,
+      "ShapeFactor4": 0.4864594888295214,
+      "ShapeFactor1": 0.45549494380427197,
+      "ShapeFactor2": 0.7306699222383201,
+      "Roundness": 0.7005207901083988
+    }
+  ],
+  "centers_raw": [
+    {
+      "cluster": 1,
+      "Area": 173136.83809523808,
+      "Compactness": 0.7926363958266667,
+      "Extent": 0.7765641111733333,
+      "Solidity": 0.9868936895904762,
+      "ShapeFactor4": 0.9918430784361904,
+      "ShapeFactor1": 0.003446713504761905,
+      "ShapeFactor2": 0.0008455090076190476,
+      "Roundness": 0.8642890246095237
+    },
+    {
+      "cluster": 2,
+      "Area": 62724.94841990556,
+      "Compactness": 0.7508972706863422,
+      "Extent": 0.7327366619371595,
+      "Solidity": 0.9845349795328732,
+      "ShapeFactor4": 0.9925021747386488,
+      "ShapeFactor1": 0.006156204057028696,
+      "ShapeFactor2": 0.0012089482591718125,
+      "Roundness": 0.8178037407564476
+    },
+    {
+      "cluster": 3,
+      "Area": 37563.21791799787,
+      "Compactness": 0.8371396818248137,
+      "Extent": 0.7604893501974175,
+      "Solidity": 0.9890880867601172,
+      "ShapeFactor4": 0.9971929309246539,
+      "ShapeFactor1": 0.007075740330537807,
+      "ShapeFactor2": 0.0021543079651224705,
+      "Roundness": 0.9152760486047657
+    }
+  ],
+  "medians_raw": [
+    {
+      "cluster": 1,
+      "Area": 171308.0,
+      "Compactness": 0.790987472,
+      "Extent": 0.783763242,
+      "Solidity": 0.98813176,
+      "ShapeFactor4": 0.992487374,
+      "ShapeFactor1": 0.003454381,
+      "ShapeFactor2": 0.000828017,
+      "Roundness": 0.864722799
+    },
+    {
+      "cluster": 2,
+      "Area": 61879.5,
+      "Compactness": 0.7543498900000001,
+      "Extent": 0.739984361,
+      "Solidity": 0.9857655385,
+      "ShapeFactor4": 0.9937436055,
+      "ShapeFactor1": 0.006063848,
+      "ShapeFactor2": 0.0011439975,
+      "Roundness": 0.82093626
+    },
+    {
+      "cluster": 3,
+      "Area": 37482.0,
+      "Compactness": 0.825117119,
+      "Extent": 0.766602614,
+      "Solidity": 0.9892946395,
+      "ShapeFactor4": 0.9975698234999999,
+      "ShapeFactor1": 0.0069182165,
+      "ShapeFactor2": 0.0021118825,
+      "Roundness": 0.913458267
+    }
+  ],
+  "silhouette_diagrams": {
+    "k-средних, n = 3000": {
+      "mean": 0.3663312121264468,
+      "negative_share": 0.046,
+      "n": 3000
+    },
+    "Уорд, n = 2000": {
+      "mean": 0.3650839584540505,
+      "negative_share": 0.031,
+      "n": 2000
+    }
+  },
+  "hier_centers_raw": [
+    {
+      "cluster": 1,
+      "Area": 177235.2105263158,
+      "Compactness": 0.7900567551315789,
+      "Extent": 0.7789434055526316,
+      "Solidity": 0.98688186425,
+      "ShapeFactor4": 0.9918118108289474,
+      "ShapeFactor1": 0.003415155184210526,
+      "ShapeFactor2": 0.0008280723815789474,
+      "Roundness": 0.8634881990657894
+    },
+    {
+      "cluster": 2,
+      "Area": 65568.60497237569,
+      "Compactness": 0.7471190041077348,
+      "Extent": 0.7320477708756906,
+      "Solidity": 0.9845588620483426,
+      "ShapeFactor4": 0.9925219721726519,
+      "ShapeFactor1": 0.006037493555248619,
+      "ShapeFactor2": 0.0011576229834254143,
+      "Roundness": 0.8112930511132598
+    },
+    {
+      "cluster": 3,
+      "Area": 38022.01583333333,
+      "Compactness": 0.83188947975,
+      "Extent": 0.7562692240108333,
+      "Solidity": 0.9887618879558333,
+      "ShapeFactor4": 0.9967637901783333,
+      "ShapeFactor1": 0.007071972045833334,
+      "ShapeFactor2": 0.0021078846516666668,
+      "Roundness": 0.9110447044666667
+    }
+  ],
+  "significance": [
+    {
+      "feature": "ShapeFactor2",
+      "H": 9628.910798654613,
+      "p_value": 0.0,
+      "epsilon_squared": 0.7110405256723241,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Roundness",
+      "H": 9333.517975922628,
+      "p_value": 0.0,
+      "epsilon_squared": 0.6892274387773318,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Area",
+      "H": 8696.385602480515,
+      "p_value": 0.0,
+      "epsilon_squared": 0.6421788216275672,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Compactness",
+      "H": 6821.861818425263,
+      "p_value": 0.0,
+      "epsilon_squared": 0.5037558572164571,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "ShapeFactor4",
+      "H": 5439.544722455839,
+      "p_value": 0.0,
+      "epsilon_squared": 0.4016795689304268,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "ShapeFactor1",
+      "H": 3929.177862583254,
+      "p_value": 0.0,
+      "epsilon_squared": 0.2901475308361582,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Solidity",
+      "H": 3403.827711235254,
+      "p_value": 0.0,
+      "epsilon_squared": 0.2513533976691223,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Extent",
+      "H": 766.7173946738279,
+      "p_value": 3.2317157659618103e-167,
+      "epsilon_squared": 0.056617737016233044,
+      "significant_bonferroni": true
+    }
+  ],
+  "significance_all_top": [
+    {
+      "feature": "MajorAxisLength",
+      "H": 9639.331631263602,
+      "p_value": 0.0,
+      "epsilon_squared": 0.7118100451383549,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "ShapeFactor2",
+      "H": 9628.910798654613,
+      "p_value": 0.0,
+      "epsilon_squared": 0.7110405256723241,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Perimeter",
+      "H": 9409.886834222798,
+      "p_value": 0.0,
+      "epsilon_squared": 0.6948668464202332,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Roundness",
+      "H": 9333.517975922628,
+      "p_value": 0.0,
+      "epsilon_squared": 0.6892274387773318,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "ConvexArea",
+      "H": 8750.406502269052,
+      "p_value": 0.0,
+      "epsilon_squared": 0.6461679591101057,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Area",
+      "H": 8696.385602480515,
+      "p_value": 0.0,
+      "epsilon_squared": 0.6421788216275672,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "EquivDiameter",
+      "H": 8696.385602480515,
+      "p_value": 0.0,
+      "epsilon_squared": 0.6421788216275672,
+      "significant_bonferroni": true
+    },
+    {
+      "feature": "Compactness",
+      "H": 6821.861818425263,
+      "p_value": 0.0,
+      "epsilon_squared": 0.5037558572164571,
+      "significant_bonferroni": true
+    }
+  ],
+  "external": {
+    "kmeans_full": {
+      "ari": 0.2911107348571343,
+      "nmi": 0.4720058800827295,
+      "homogeneity": 0.34138171193684896,
+      "completeness": 0.7645476052174711
+    },
+    "kmeans_on_hier_sample": {
+      "ari": 0.2975754457401948,
+      "nmi": 0.4803353747131892,
+      "homogeneity": 0.3475871431087934,
+      "completeness": 0.7771329665633299
+    },
+    "ward_sample": {
+      "ari": 0.3267453698031034,
+      "nmi": 0.5272216194526236,
+      "homogeneity": 0.378428312897505,
+      "completeness": 0.8688378620943729
+    },
+    "between_methods_on_sample": {
+      "ari": 0.736790267135737,
+      "nmi": 0.7069057326956997
+    }
+  },
+  "composition_km": [
+    {
+      "cluster": 1,
+      "n": 525,
+      "dominant_class": "BOMBAY",
+      "dominant_share": 0.9942857142857143,
+      "shares": {
+        "BARBUNYA": 0.0019047619047619048,
+        "BOMBAY": 0.9942857142857143,
+        "CALI": 0.0038095238095238095,
+        "DERMASON": 0.0,
+        "HOROZ": 0.0,
+        "SEKER": 0.0,
+        "SIRA": 0.0
+      },
+      "counts": {
+        "BARBUNYA": 1,
+        "BOMBAY": 522,
+        "CALI": 2,
+        "DERMASON": 0,
+        "HOROZ": 0,
+        "SEKER": 0,
+        "SIRA": 0
+      }
+    },
+    {
+      "cluster": 2,
+      "n": 5506,
+      "dominant_class": "HOROZ",
+      "dominant_share": 0.33472575372321106,
+      "shares": {
+        "BARBUNYA": 0.2244823828550672,
+        "BOMBAY": 0.0,
+        "CALI": 0.2913185615691972,
+        "DERMASON": 0.015982564475118054,
+        "HOROZ": 0.33472575372321106,
+        "SEKER": 0.002905920813657828,
+        "SIRA": 0.13058481656374865
+      },
+      "counts": {
+        "BARBUNYA": 1236,
+        "BOMBAY": 0,
+        "CALI": 1604,
+        "DERMASON": 88,
+        "HOROZ": 1843,
+        "SEKER": 16,
+        "SIRA": 719
+      }
+    },
+    {
+      "cluster": 3,
+      "n": 7512,
+      "dominant_class": "DERMASON",
+      "dominant_share": 0.4603301384451544,
+      "shares": {
+        "BARBUNYA": 0.011315228966986156,
+        "BOMBAY": 0.0,
+        "CALI": 0.003194888178913738,
+        "DERMASON": 0.4603301384451544,
+        "HOROZ": 0.002263045793397231,
+        "SEKER": 0.2677050053248136,
+        "SIRA": 0.2551916932907348
+      },
+      "counts": {
+        "BARBUNYA": 85,
+        "BOMBAY": 0,
+        "CALI": 24,
+        "DERMASON": 3458,
+        "HOROZ": 17,
+        "SEKER": 2011,
+        "SIRA": 1917
+      }
+    }
+  ],
+  "composition_hier": [
+    {
+      "cluster": 1,
+      "n": 76,
+      "dominant_class": "BOMBAY",
+      "dominant_share": 1.0,
+      "shares": {
+        "BARBUNYA": 0.0,
+        "BOMBAY": 1.0,
+        "CALI": 0.0,
+        "DERMASON": 0.0,
+        "HOROZ": 0.0,
+        "SEKER": 0.0,
+        "SIRA": 0.0
+      },
+      "counts": {
+        "BARBUNYA": 0,
+        "BOMBAY": 76,
+        "CALI": 0,
+        "DERMASON": 0,
+        "HOROZ": 0,
+        "SEKER": 0,
+        "SIRA": 0
+      }
+    },
+    {
+      "cluster": 2,
+      "n": 724,
+      "dominant_class": "HOROZ",
+      "dominant_share": 0.3867403314917127,
+      "shares": {
+        "BARBUNYA": 0.2513812154696133,
+        "BOMBAY": 0.0,
+        "CALI": 0.3314917127071823,
+        "DERMASON": 0.0027624309392265192,
+        "HOROZ": 0.3867403314917127,
+        "SEKER": 0.009668508287292817,
+        "SIRA": 0.017955801104972375
+      },
+      "counts": {
+        "BARBUNYA": 182,
+        "BOMBAY": 0,
+        "CALI": 240,
+        "DERMASON": 2,
+        "HOROZ": 280,
+        "SEKER": 7,
+        "SIRA": 13
+      }
+    },
+    {
+      "cluster": 3,
+      "n": 1200,
+      "dominant_class": "DERMASON",
+      "dominant_share": 0.4375,
+      "shares": {
+        "BARBUNYA": 0.0075,
+        "BOMBAY": 0.0,
+        "CALI": 0.0033333333333333335,
+        "DERMASON": 0.4375,
+        "HOROZ": 0.01,
+        "SEKER": 0.23833333333333334,
+        "SIRA": 0.30333333333333334
+      },
+      "counts": {
+        "BARBUNYA": 9,
+        "BOMBAY": 0,
+        "CALI": 4,
+        "DERMASON": 525,
+        "HOROZ": 12,
+        "SEKER": 286,
+        "SIRA": 364
+      }
+    }
+  ],
+  "stability": [
+    {
+      "seed": 0,
+      "ari_with_seed_42": 1.0,
+      "inertia": 58384.108489541795
+    },
+    {
+      "seed": 1,
+      "ari_with_seed_42": 1.0,
+      "inertia": 58384.13623215267
+    },
+    {
+      "seed": 2,
+      "ari_with_seed_42": 0.7523026357477497,
+      "inertia": 58937.059611198136
+    },
+    {
+      "seed": 3,
+      "ari_with_seed_42": 1.0,
+      "inertia": 58384.10541147489
+    },
+    {
+      "seed": 4,
+      "ari_with_seed_42": 1.0,
+      "inertia": 58384.20673975163
+    },
+    {
+      "seed": 5,
+      "ari_with_seed_42": 1.0,
+      "inertia": 58384.1084895418
+    },
+    {
+      "seed": 6,
+      "ari_with_seed_42": 0.7500855168904936,
+      "inertia": 58940.06167560543
+    },
+    {
+      "seed": 7,
+      "ari_with_seed_42": 0.9974397750700272,
+      "inertia": 58384.17000744935
+    },
+    {
+      "seed": 8,
+      "ari_with_seed_42": 0.9963030679640976,
+      "inertia": 58384.26195509004
+    },
+    {
+      "seed": 9,
+      "ari_with_seed_42": 0.9968713314560228,
+      "inertia": 58384.21562081408
+    }
+  ],
+  "stability_ari_min": 0.7500855168904936,
+  "stability_ari_mean": 0.949300232712839,
+  "scale_effect": {
+    "ari_with_standardized": 0.5142277177497754,
+    "silhouette_standardized": 0.3663312121264468,
+    "silhouette_raw": 0.2972236714815844,
+    "inertia_raw": 1226026988763.121,
+    "silhouette_raw_solution_in_z": 0.2972236714815844
+  },
+  "global_median": {
+    "Area": 44580.0,
+    "Compactness": 0.80151371,
+    "Extent": 0.759903152,
+    "Solidity": 0.98828755,
+    "ShapeFactor4": 0.996393475,
+    "ShapeFactor1": 0.006643326,
+    "ShapeFactor2": 0.001700415,
+    "Roundness": 0.883489859
+  },
+  "global_mean": {
+    "Area": 53048.46038543897,
+    "Compactness": 0.800352046819464,
+    "Extent": 0.7498294482518644,
+    "Solidity": 0.9871519229184819,
+    "ShapeFactor4": 0.9950784824186666,
+    "ShapeFactor1": 0.006561215793472643,
+    "ShapeFactor2": 0.001719229327180093,
+    "Roundness": 0.8736714768990622
+  }
+}
