@@ -202,6 +202,32 @@ def body(text):
     return paragraph
 
 
+def bullet(text):
+    paragraph = doc.add_paragraph()
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    paragraph.paragraph_format.left_indent = Cm(1.25)
+    paragraph.paragraph_format.first_line_indent = Cm(0)
+    paragraph.paragraph_format.space_before = Pt(0)
+    paragraph.paragraph_format.space_after = Pt(4)
+    paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
+    run = paragraph.add_run("– " + text)
+    font(run, 14)
+    return paragraph
+
+
+def reference(text):
+    paragraph = doc.add_paragraph()
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    paragraph.paragraph_format.left_indent = Cm(1.0)
+    paragraph.paragraph_format.first_line_indent = Cm(-1.0)
+    paragraph.paragraph_format.space_before = Pt(0)
+    paragraph.paragraph_format.space_after = Pt(4)
+    paragraph.paragraph_format.line_spacing = 1.15
+    run = paragraph.add_run(text)
+    font(run, 14)
+    return paragraph
+
+
 def caption_table(text):
     global tab_no
     tab_no += 1
@@ -648,6 +674,42 @@ def main():
         "и не повторяют площадь на выбранном пороге. Между оставшимися признаками "
         "сильных дублей уже нет."
     )
+    caption_table("Отобранные признаки: VIF, сила связи с сортом и асимметрия")
+    profile_rows = [
+        [
+            RU[row["feature"]],
+            num(row["vif"], 3),
+            num(row["eta2"], 3),
+            num(row["skew"], 3),
+        ]
+        for row in s["selected_profile"]
+    ]
+    add_table(["Признак", "VIF", "η²", "Асимметрия"], profile_rows)
+    max_vif = max(s["selected_profile"], key=lambda row: row["vif"])
+    high_vif = [row for row in s["selected_profile"] if row["vif"] >= 10]
+    if not high_vif:
+        vif_note = (
+            "Все восемь значений меньше 10: среди оставшихся признаков сильной мультиколлинеарности нет."
+        )
+    else:
+        high_names = ", ".join(
+            f"«{RU[row['feature']]}» (VIF = {num(row['vif'], 1)})" for row in high_vif
+        )
+        vif_note = (
+            f"Выше обычного порога 10 остаются {high_names}. "
+            "Эти признаки всё ещё линейно связаны с остальными, хотя парная корреляция "
+            "с уже отобранными была ниже порога 0,90. Они оставлены: правило отбора смотрело "
+            "на парные коэффициенты, а не на VIF. Площадь при этом не дублируется, "
+            f"её VIF равен {num(next(row['vif'] for row in s['selected_profile'] if row['feature'] == 'Area'), 2)}."
+        )
+    body(
+        "Коэффициент инфляции дисперсии посчитан по отобранным признакам: "
+        "VIF = 1 / (1 − R²), где R² — коэффициент детерминации регрессии признака на остальные семь. "
+        "η² взят из дисперсионного анализа по сорту и показывает, насколько признак связан с меткой; "
+        "в расстояние кластеризации метка по-прежнему не входит. Асимметрия — по исходной шкале. "
+        f"Наибольший VIF = {num(max_vif['vif'], 3)} у признака «{RU[max_vif['feature']]}». "
+        + vif_note
+    )
     add_fig("05_corr_selected.png", "корреляции восьми признаков, оставленных для кластеризации", 15.2)
     subheading("4.7. Стандартизация")
     body(
@@ -838,11 +900,17 @@ def main():
                 num(row["silhouette"], 3),
                 num(row["davies_bouldin"], 3),
                 num(row["calinski_harabasz"], 0),
+                num(row["ari"], 3),
             ]
         )
     add_table(
-        ["k", "Сумма квадратов", "Силуэт", "Дэвис–Болдин", "Калински–Харабаш"],
+        ["k", "Сумма квадратов", "Силуэт", "Дэвис–Болдин", "Калински–Харабаш", "ARI"],
         scan_rows,
+    )
+    add_fig(
+        "21_elbow.png",
+        "диаграмма локтя k-средних: сумма квадратов, хорда между концами кривой и точка наибольшей кривизны",
+        15.2,
     )
     best = max(s["k_scan"], key=lambda row: row["silhouette"])
     row2 = next(row for row in s["k_scan"] if row["k"] == 2)
@@ -855,11 +923,21 @@ def main():
         f"(чем меньше, тем лучше). Индекс Калински–Харабаша максимален при k = 2 "
         f"({num(row2['calinski_harabasz'], 0)}) и при k = 3 остаётся вторым "
         f"({num(row3['calinski_harabasz'], 0)}). Излом суммы квадратов формально попадает "
-        f"около k = {s['k_selection']['knee_k']}, но это плавный спад без резкого локтя, "
-        f"а силуэт там уже хуже. При k = 7, по числу сортов, силуэт только "
+        f"около k = {s['k_selection']['knee_k']}: на диаграмме локтя это точка, дальше всего "
+        f"отстоящая от хорды между концами кривой. Выраженного излома нет, спад плавный, "
+        f"а силуэт в этой точке уже хуже. При k = 7, по числу сортов, силуэт только "
         f"{num(row7['silhouette'], 3)}, индекс Дэвиса–Болдина {num(row7['davies_bouldin'], 3)}. "
         "Семь геометрических кластеров данные не поддерживают. Итог: k = 3. "
-        "Графики этой таблицы разобраны в разделе 11."
+        "Остальные графики этой таблицы разобраны в разделе 11."
+    )
+    ari_best = max(s["k_scan"], key=lambda row: row["ari"])
+    body(
+        "Столбец ARI — скорректированный индекс Рэнда, согласие разбиения с меткой сорта. "
+        "Он не участвовал в выборе k: сорт в алгоритм не подавался и нужен только как внешняя сверка. "
+        f"При k = 3 ARI равен {num(row3['ari'], 3)}. "
+        f"Наибольшее значение на сетке — {num(ari_best['ari'], 3)} при k = {ari_best['k']}. "
+        "Больший ARI при большем числе групп означает более мелкое совпадение с каталогом сортов, "
+        "а не более удачное геометрическое разбиение."
     )
     body("Остальные параметры зафиксированы и одинаково осмыслены для сравнения.")
     caption_table("Параметры двух методов")
@@ -1015,7 +1093,17 @@ def main():
     )
     add_fig(
         "15_box_by_cluster.png",
-        "распределения площади, компактности, заполненности и солидности по кластерам",
+        "ящики с усами восьми признаков по кластерам k-средних, исходные единицы",
+        16.2,
+    )
+    add_fig(
+        "23_box_ward.png",
+        "ящики с усами тех же признаков по кластерам метода Уорда, подвыборка 2 000 зёрен, исходные единицы",
+        16.2,
+    )
+    add_fig(
+        "24_class_by_cluster.png",
+        "распределение сорта по кластерам k-средних и метода Уорда; метка в кластеризацию не входила",
         16.2,
     )
 
@@ -1035,6 +1123,35 @@ def main():
         ]
         return ", ".join(parts)
 
+    medians = {int(row["cluster"]): row for row in s["medians_raw"]}
+    hier_comp = {row["cluster"]: row for row in s["composition_hier"]}
+    body(
+        "Ящики с усами на двух рисунках построены в исходных единицах по всем восьми признакам, "
+        "которые вошли в расстояние. У k-средних кластер 1 отделён по площади: медиана "
+        f"{num(medians[1]['Area'], 0)} пикселей против {num(medians[2]['Area'], 0)} "
+        f"и {num(medians[3]['Area'], 0)} у кластеров 2 и 3. Ящики площади кластера 1 "
+        "почти не пересекаются с остальными. Кластеры 2 и 3 расходятся по округлости и компактности: "
+        f"медианы округлости {num(medians[2]['Roundness'], 3)} и {num(medians[3]['Roundness'], 3)}, "
+        f"компактности {num(medians[2]['Compactness'], 3)} и {num(medians[3]['Compactness'], 3)}. "
+        "Заполненность и солидность у трёх групп сидят на одной высоте и сильно перекрываются, "
+        "поэтому по ним кластеры не читаются. У метода Уорда на 2 000 зёрнах форма ящиков та же: "
+        "один кластер уходит вверх по площади, второй ниже по округлости, третий мельче и круглее. "
+        "Методы расходятся не в портрете групп, а в точном положении границы между кластерами 2 и 3."
+    )
+    body(
+        "Категориальный признак в массиве один — сорт. В расстояние он не входил, "
+        "рисунок показывает, как уже полученные кластеры наполнены сортами. "
+        f"У k-средних кластер 1 — {share_line(comp1)}. "
+        f"Кластер 2 смешанный: {share_line(comp2)}. "
+        f"Кластер 3: {share_line(comp3)}. "
+        f"У Уорда на подвыборке кластер 1 — {share_line(hier_comp[1])}; "
+        f"кластер 2 — {share_line(hier_comp[2])}; "
+        f"кластер 3 — {share_line(hier_comp[3])}. "
+        "Бомбей собирается в отдельный кластер у обоих методов. Хороз, Кали и Барбунья "
+        "складываются в вытянутую группу, Дермасон и Шекер — в мелкую округлую. "
+        "Сира — единственный сорт, который заметно делится между этими двумя группами, "
+        "и именно здесь два метода ставят границу по-разному."
+    )
     body(
         f"Кластер 1 содержит {compact[1]['n']} зёрен, это {num(100 * compact[1]['share'], 1)} % выборки. "
         f"Средняя площадь {num(c1['Area'], 0)} пикселей, тогда как по всей выборке среднее "
@@ -1398,6 +1515,72 @@ def main():
         "сортов, не создаёт семь плотных групп. Отчётное k = 3 — это компромисс, "
         "на котором сходятся рисунок, силуэт и индекс Дэвиса–Болдина."
     )
+    body(
+        "То же число кластеров проверено для метода Уорда. Дерево, построенное на 2 000 зёрнах, "
+        "обрезано при k от 2 до 10. Компактность — среднее расстояние точки до своего центра, "
+        "отделимость — минимальное расстояние между центрами. Индекс Данна равен отношению "
+        "минимального зазора между точками разных кластеров к максимальному диаметру кластера: "
+        "больше — лучше. ARI снова внешний, с меткой сорта на этой подвыборке."
+    )
+    add_fig(
+        "25_ward_k.png",
+        "влияние числа кластеров на качество разбиения метода Уорда: силуэт, компактность, "
+        "отделимость, индекс Данна и ARI",
+        16.2,
+    )
+    caption_table("Метрики метода Уорда при числе кластеров от 2 до 10")
+    ward_rows = []
+    for row in s["ward_k_scan"]:
+        mark = " ←" if row["k"] == k else ""
+        ward_rows.append(
+            [
+                str(row["k"]) + mark,
+                num(row["silhouette"], 3),
+                num(row["mean_distance_to_center"], 2),
+                num(row["min_centroid_distance"], 2),
+                num(row["dunn"], 3),
+                num(row["ari"], 3),
+            ]
+        )
+    add_table(
+        ["k", "Силуэт", "Ср. до центра", "Мин. между центрами", "Индекс Данна", "ARI"],
+        ward_rows,
+    )
+    ward_by_k = {row["k"]: row for row in s["ward_k_scan"]}
+    ward_first = s["ward_k_scan"][0]
+    ward_last = s["ward_k_scan"][-1]
+    ward_sil = max(s["ward_k_scan"], key=lambda row: row["silhouette"])
+    ward_ari = max(s["ward_k_scan"], key=lambda row: row["ari"])
+    ward_at = ward_by_k[k]
+    distances = [row["mean_distance_to_center"] for row in s["ward_k_scan"]]
+    compact_phrase = (
+        "монотонно уменьшается"
+        if all(left >= right - 1e-9 for left, right in zip(distances, distances[1:]))
+        else "в целом уменьшается"
+    )
+    body(
+        f"С ростом k среднее расстояние до центра {compact_phrase}: "
+        f"с {num(ward_first['mean_distance_to_center'], 2)} при k = {ward_first['k']} "
+        f"до {num(ward_last['mean_distance_to_center'], 2)} при k = {ward_last['k']}. "
+        f"Минимальное расстояние между центрами при этом меняется от "
+        f"{num(ward_first['min_centroid_distance'], 2)} до {num(ward_last['min_centroid_distance'], 2)}: "
+        "лишний разрез сближает соседние группы. "
+        + (
+            f"Силуэт максимален как раз при принятом k = {k} ({num(ward_at['silhouette'], 3)}). "
+            if ward_sil["k"] == k
+            else (
+                f"Силуэт максимален при k = {ward_sil['k']} ({num(ward_sil['silhouette'], 3)}); "
+                f"при принятом k = {k} он равен {num(ward_at['silhouette'], 3)}. "
+            )
+        )
+        + f"Индекс Данна при k = {k} равен {num(ward_at['dunn'], 3)}, "
+        f"ARI с сортом — {num(ward_at['ari'], 3)}. "
+        f"Наибольший ARI на этом срезе — {num(ward_ari['ari'], 3)} при k = {ward_ari['k']}. "
+        "Рост ARI при большем k значит, что дробление чуть ближе к семи именам каталога, "
+        "но дендрограмма и внутренние индексы этого дробления не требуют. "
+        "Компромисс тот же, что у k-средних: k = 3 оставляет отдельный кластер крупных зёрен "
+        "и не режет две большие группы на части без скачка расстояния слияния."
+    )
     add_fig(
         "17_stability.png",
         "согласие десяти запусков k-средних при k = 3 с отчётным решением",
@@ -1424,25 +1607,149 @@ def main():
         f"{num(scale['silhouette_standardized'], 3)}. Менять k, не выровняв шкалы, "
         "бессмысленно: расстояние будет другим."
     )
-    body(
-        "Общий вывод работы. На 13 543 зернах фасоли после удаления повторов, отбора "
-        "восьми слабо дублирующих признаков и стандартизации находятся три морфологические "
-        "группы: крупные зёрна Бомбей, вытянутые зёрна нескольких сортов и мелкие округлые "
-        "зёрна. k-средних и иерархический метод Уорда, то есть методы из групп разбиения "
-        "и иерархических методов, дают согласованные портреты (ARI = "
-        f"{num(between['ari'], 3)} на общей подвыборке). Семь сортов целиком не "
-        "восстанавливаются, потому что соседние сорта пересекаются по форме. "
-        "Число кластеров устойчиво выбирается равным трём по силуэту и индексу "
-        "Дэвиса–Болдина; от стартового приближения решение зависит заметно слабее, "
-        "если оставлять запуск с меньшей суммой квадратов."
+    heading("12. Выводы")
+    bombay_out = next(row for row in s["outliers"]["by_class"] if row["class"] == "BOMBAY")
+    bullet(
+        f"После удаления {s['n_duplicates_removed']} повторов в работе n = {s['n']:,}".replace(",", " ")
+        + ", пропущенных значений нет. Гипотеза о нормальности отвергнута для всех "
+        f"{s['n_features_raw']} признаков и критерием Шапиро–Уилка, и критерием "
+        "Д’Агостино–Пирсона. Объекты за пределами полуторного межквартильного размаха "
+        f"сохранены: у сорта Бомбей выбросными оказываются {num(100 * bombay_out['share_outlier'], 1)} % зёрен. "
+        "Это крупные бобы отдельной группы."
+    )
+    bullet(
+        f"Признаки размера и формы сильно связаны. По порогу |r| ≥ {num(s['corr_threshold'], 2)} "
+        f"оставлено {len(s['kept'])} признаков: площадь и показатели формы. "
+        "У форм-факторов 1 и 2 и у компактности VIF выше 10, площадь при этом не дублируется "
+        f"(VIF = {num(next(row['vif'] for row in s['selected_profile'] if row['feature'] == 'Area'), 2)}). "
+        f"Без стандартизации согласие с отчётным разбиением падает до ARI = "
+        f"{num(scale['ari_with_standardized'], 3)}."
+    )
+    bullet(
+        f"Число кластеров k = {k}. Средний силуэт максимален при k = 3 "
+        f"({num(row3['silhouette'], 3)}), индекс Дэвиса–Болдина там же наименьший "
+        f"({num(row3['davies_bouldin'], 3)}). Диаграмма локтя плавная, формальная точка "
+        f"наибольшей кривизны — k = {s['k_selection']['knee_k']}. При k = 7, по числу сортов, "
+        f"силуэт равен {num(row7['silhouette'], 3)}. У метода Уорда силуэт тоже максимален "
+        f"при k = 3 ({num(ward_at['silhouette'], 3)})."
+    )
+    bullet(
+        f"Получены три морфологические группы. Кластер 1 — {compact[1]['n']} крупных зёрен "
+        f"({num(100 * comp1['dominant_share'], 1)} % сорта Бомбей). "
+        "Кластер 2 — вытянутые зёрна среднего и крупного размера: Хороз, Кали, Барбунья "
+        "и часть Сиры. Кластер 3 — мелкие округлые зёрна: Дермасон, Шекер и остальная Сира. "
+        "Группы разделены площадью, округлостью и компактностью. Заполненность почти не различает кластеры."
+    )
+    bullet(
+        f"Методы из двух групп согласованы: на 2 000 общих зёрнах ARI = {num(between['ari'], 3)}, "
+        f"NMI = {num(between['nmi'], 3)}. На этой подвыборке k-средних плотнее по внутренним индексам "
+        f"(силуэт {num(qs['silhouette'], 3)} против {num(qh['silhouette'], 3)}), "
+        f"Уорд чуть ближе к метке сорта (ARI {num(ward_ext['ari'], 3)} против {num(km_ext_s['ari'], 3)}). "
+        "Портрет групп у обоих методов один."
+    )
+    bullet(
+        f"С меткой сорта, которая в алгоритмы не входила, ARI k-средних равен {num(ext['ari'], 3)}, "
+        f"полнота {num(ext['completeness'], 3)} выше однородности {num(ext['homogeneity'], 3)}. "
+        "Бомбей собирается в отдельный кластер. Остальные сорта лежат в двух больших группах, "
+        "Сира делится между ними. Наибольший ARI на сетке k-средних — "
+        f"{num(max(row['ari'] for row in s['k_scan']), 3)} при k = "
+        f"{max(s['k_scan'], key=lambda row: row['ari'])['k']}: более дробное разбиение ближе к каталогу, "
+        "но по силуэту и индексу Дэвиса–Болдина оно хуже."
+    )
+    bullet(
+        f"На качество сильнее всего влияет число кластеров. При десяти стартах k-средних среднее "
+        f"ARI с отчётным решением равно {num(s['stability_ari_mean'], 3)}, минимум — "
+        f"{num(s['stability_ari_min'], 3)}. Для отчёта оставлен запуск с начальным значением 42: "
+        "среди сравнённых у него меньшая сумма квадратов. У метода Уорда рост k делает группы "
+        f"плотнее (среднее расстояние до центра {num(ward_first['mean_distance_to_center'], 2)} → "
+        f"{num(ward_last['mean_distance_to_center'], 2)}) и сближает соседние центры, "
+        f"а ARI с сортом растёт до {num(ward_ari['ari'], 3)} при k = {ward_ari['k']}."
     )
 
-    try:
-        doc.save(OUT)
-        saved = OUT
-    except PermissionError:
-        saved = OUT.with_name("Отчет_кластеризация_обновленный.docx")
-        doc.save(saved)
+    heading("13. Заключение")
+    body(
+        "Цель работы выполнена. Массив Dry Bean подготовлен к кластеризации: повторы удалены, "
+        "нормальность и выбросы проверены, избыточные признаки убраны по корреляции, оставшиеся "
+        "восемь стандартизованы. По диаграммам рассеивания, силуэту и индексу Дэвиса–Болдина "
+        "принято три кластера. Решение построено методом k-средних на всей выборке и иерархическим "
+        "методом Уорда на подвыборке 2 000 зёрен. Метка сорта использована только как внешняя проверка."
+    )
+    body(
+        f"В данных находятся три морфологические группы, а не семь имён каталога. "
+        f"Крупные зёрна Бомбей образуют отдельный кластер из {compact[1]['n']} объектов. "
+        "Основная масса делится на вытянутые и мелкие округлые зёрна; граница проходит по "
+        "округлости и размеру и задевает сорт Сира. Оба метода описывают одни и те же группы "
+        f"(ARI = {num(between['ari'], 3)}). Для итогового разбиения всей выборки удобнее k-средних: "
+        "оно построено на всех зёрнах и на общей подвыборке чуть плотнее. Метод Уорда нужен "
+        "для дендрограммы и независимой проверки того же k = 3. Семь сортов целиком по геометрии "
+        "зерна не разделяются: соседние сорта накрывают друг друга."
+    )
+
+    heading("14. Список использованных источников")
+    reference(
+        "1. Koklu M., Ozkan I. A. Multiclass classification of dry beans using computer vision "
+        "and machine learning techniques // Computers and Electronics in Agriculture. 2020. "
+        "Vol. 174. 105507. DOI: 10.1016/j.compag.2020.105507."
+    )
+    reference(
+        "2. Dry Bean Dataset [Электронный ресурс] // UCI Machine Learning Repository. "
+        "URL: https://archive.ics.uci.edu/dataset/602/dry+bean+dataset (дата обращения: 11.12.2026)."
+    )
+    reference(
+        "3. Shapiro S. S., Wilk M. B. An analysis of variance test for normality (complete samples) "
+        "// Biometrika. 1965. Vol. 52, № 3/4. P. 591–611."
+    )
+    reference(
+        "4. D’Agostino R. B., Pearson E. S. Tests for departure from normality. Empirical results "
+        "for the distributions of b2 and √b1 // Biometrika. 1973. Vol. 60, № 3. P. 613–622."
+    )
+    reference(
+        "5. Kruskal W. H., Wallis W. A. Use of ranks in one-criterion variance analysis "
+        "// Journal of the American Statistical Association. 1952. Vol. 47, № 260. P. 583–621."
+    )
+    reference(
+        "6. Rousseeuw P. J. Silhouettes: a graphical aid to the interpretation and validation "
+        "of cluster analysis // Journal of Computational and Applied Mathematics. 1987. Vol. 20. P. 53–65."
+    )
+    reference(
+        "7. Davies D. L., Bouldin D. W. A cluster separation measure // IEEE Transactions on "
+        "Pattern Analysis and Machine Intelligence. 1979. Vol. PAMI-1, № 2. P. 224–227."
+    )
+    reference(
+        "8. Caliński T., Harabasz J. A dendrite method for cluster analysis "
+        "// Communications in Statistics. 1974. Vol. 3, № 1. P. 1–27."
+    )
+    reference(
+        "9. Ward J. H. Hierarchical grouping to optimize an objective function "
+        "// Journal of the American Statistical Association. 1963. Vol. 58, № 301. P. 236–244."
+    )
+    reference(
+        "10. Hubert L., Arabie P. Comparing partitions // Journal of Classification. 1985. "
+        "Vol. 2, № 1. P. 193–218."
+    )
+    reference(
+        "11. Dunn J. C. Well-separated clusters and optimal fuzzy partitions "
+        "// Journal of Cybernetics. 1974. Vol. 4, № 1. P. 95–104."
+    )
+    reference(
+        "12. Scikit-learn: clustering [Электронный ресурс]. "
+        "URL: https://scikit-learn.org/stable/modules/clustering.html (дата обращения: 11.12.2026)."
+    )
+
+    saved = None
+    for candidate in (
+        OUT,
+        OUT.with_name("Отчет_кластеризация_обновленный.docx"),
+        OUT.with_name("Отчет_кластеризация_итог.docx"),
+    ):
+        try:
+            doc.save(candidate)
+            saved = candidate
+            break
+        except PermissionError:
+            continue
+    if saved is None:
+        raise PermissionError("Все файлы отчёта открыты в Word, сохранить некуда")
     print(f"Saved {saved}")
     print(f"Figures: {fig_no}, tables: {tab_no}")
 

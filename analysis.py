@@ -13,8 +13,9 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 from scipy import stats
-from scipy.cluster.hierarchy import dendrogram, linkage
+from scipy.cluster.hierarchy import dendrogram, fcluster, linkage
 from scipy.optimize import linear_sum_assignment
+from scipy.spatial.distance import cdist, pdist
 from sklearn.cluster import AgglomerativeClustering, KMeans
 from sklearn.decomposition import PCA
 from sklearn.metrics import (
@@ -329,6 +330,202 @@ def kruskal_table(frame: pd.DataFrame, labels: np.ndarray) -> list[dict]:
         )
     rows.sort(key=lambda row: row["epsilon_squared"], reverse=True)
     return rows
+
+
+def variance_inflation(frame: pd.DataFrame) -> dict[str, float]:
+    """VIF = 1 / (1 - R²) регрессии признака на остальные, со свободным членом."""
+    matrix = frame.to_numpy(dtype=float)
+    matrix = (matrix - matrix.mean(axis=0)) / matrix.std(axis=0, ddof=0)
+    vifs: dict[str, float] = {}
+    for j, feature in enumerate(frame.columns):
+        y = matrix[:, j]
+        others = np.delete(matrix, j, axis=1)
+        design = np.column_stack([np.ones(len(y)), others])
+        beta, *_ = np.linalg.lstsq(design, y, rcond=None)
+        fitted = design @ beta
+        ss_res = float(((y - fitted) ** 2).sum())
+        ss_tot = float(((y - y.mean()) ** 2).sum())
+        r2 = 1.0 - ss_res / ss_tot if ss_tot else 0.0
+        r2 = min(max(r2, 0.0), 0.999999)
+        vifs[str(feature)] = float(1.0 / (1.0 - r2))
+    return vifs
+
+
+def dunn_index(data: np.ndarray, labels: np.ndarray) -> float:
+    """Индекс Данна: минимальный зазор между кластерами / максимальный диаметр."""
+    ids = [int(item) for item in np.unique(labels)]
+    blocks = {item: data[labels == item] for item in ids}
+    diameters = []
+    for block in blocks.values():
+        if len(block) < 2:
+            diameters.append(0.0)
+        else:
+            diameters.append(float(pdist(block).max()))
+    max_diameter = max(diameters) if diameters else 0.0
+    min_gap = np.inf
+    for i, left in enumerate(ids):
+        for right in ids[i + 1 :]:
+            gap = float(cdist(blocks[left], blocks[right]).min())
+            if gap < min_gap:
+                min_gap = gap
+    if max_diameter <= 0 or not np.isfinite(min_gap):
+        return float("nan")
+    return float(min_gap / max_diameter)
+
+
+def save_cluster_boxplots(path: Path, frame: pd.DataFrame, labels: np.ndarray, title: str) -> None:
+    features = list(frame.columns)
+    ncols = 4
+    nrows = int(np.ceil(len(features) / ncols))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(14.6, 3.35 * nrows))
+    axes = np.atleast_1d(axes).ravel()
+    plot_df = frame.copy()
+    plot_df["Кластер"] = labels.astype(int)
+    for ax, feature in zip(axes, features):
+        sns.boxplot(
+            data=plot_df,
+            x="Кластер",
+            y=feature,
+            hue="Кластер",
+            ax=ax,
+            palette="tab10",
+            fliersize=1,
+            linewidth=0.6,
+            legend=False,
+        )
+        ax.set_title(RU.get(feature, feature))
+        ax.set_xlabel("")
+        ax.set_ylabel("")
+    for ax in axes[len(features) :]:
+        ax.axis("off")
+    fig.suptitle(title, y=1.02)
+    fig.tight_layout()
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+
+
+def save_class_distribution(
+    path: Path,
+    composition_km: list[dict],
+    composition_hier: list[dict],
+    class_order: list[str],
+) -> None:
+    fig, axes = plt.subplots(1, 2, figsize=(12.4, 5.3), sharey=True)
+    colors = sns.color_palette("tab10", n_colors=len(class_order))
+
+    def draw(ax, composition: list[dict], title: str) -> None:
+        clusters = [row["cluster"] for row in composition]
+        by_cluster = {row["cluster"]: row for row in composition}
+        bottom = np.zeros(len(clusters))
+        x_pos = np.arange(len(clusters))
+        for color, name in zip(colors, class_order):
+            values = np.array(
+                [100 * by_cluster[item]["shares"].get(name, 0.0) for item in clusters]
+            )
+            ax.bar(
+                x_pos,
+                values,
+                bottom=bottom,
+                color=color,
+                width=0.72,
+                label=CLASS_RU.get(name, name),
+            )
+            bottom += values
+        ax.set_xticks(x_pos, [str(item) for item in clusters])
+        ax.set_ylim(0, 100)
+        ax.set_xlabel("Кластер")
+        ax.set_title(title)
+
+    draw(axes[0], composition_km, "k-средних, вся выборка")
+    draw(axes[1], composition_hier, "Уорд, 2 000 зёрен")
+    axes[0].set_ylabel("Доля сорта, %")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="lower center",
+        ncol=4,
+        frameon=False,
+        bbox_to_anchor=(0.5, -0.02),
+    )
+    fig.suptitle("Распределение сорта по кластерам", y=0.98)
+    fig.tight_layout(rect=(0, 0.08, 1, 0.94))
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+
+
+def save_elbow(path: Path, scan: list[dict], knee: int, chosen: int) -> None:
+    ks = np.array([row["k"] for row in scan], dtype=float)
+    wss = np.array([row["inertia"] for row in scan], dtype=float)
+    fig, ax = plt.subplots(figsize=(8.4, 5.2))
+    ax.plot(ks, wss, marker="o", color="#4C78A8", label="сумма квадратов")
+    ax.plot(
+        [ks[0], ks[-1]],
+        [wss[0], wss[-1]],
+        linestyle="--",
+        color="#9D9D9D",
+        label="хорда между концами кривой",
+    )
+    knee_y = float(wss[list(ks).index(knee)])
+    ax.scatter(
+        [knee],
+        [knee_y],
+        s=90,
+        color="#E45756",
+        zorder=5,
+        label=f"наибольшая кривизна, k = {knee}",
+    )
+    if chosen != knee:
+        ax.axvline(
+            chosen,
+            color="#54A24B",
+            linestyle=":",
+            linewidth=1.5,
+            label=f"принято k = {chosen}",
+        )
+    ax.set_xticks(ks)
+    ax.set_xlabel("Число кластеров k")
+    ax.set_ylabel("Сумма квадратов расстояний до центра (WSS)")
+    ax.set_title("Диаграмма локтя для метода k-средних")
+    ax.legend(frameon=False, fontsize=9)
+    fig.tight_layout()
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
+
+
+def save_ward_k_figure(path: Path, rows: list[dict], chosen: int) -> None:
+    ks = [row["k"] for row in rows]
+    panels = [
+        ("silhouette", "Силуэт", "больше лучше"),
+        ("mean_distance_to_center", "Среднее расстояние до центра", "меньше плотнее"),
+        ("min_centroid_distance", "Мин. расстояние между центрами", "больше дальше"),
+        ("dunn", "Индекс Данна", "больше лучше"),
+        ("ari", "ARI с меткой сорта", "внешняя метрика"),
+    ]
+    fig, axes = plt.subplots(2, 3, figsize=(12.4, 7.2))
+    flat = axes.ravel()
+    for ax, (key, title, note) in zip(flat, panels):
+        ax.plot(ks, [row[key] for row in rows], marker="o", color="#4C78A8")
+        ax.axvline(chosen, color="#E45756", linestyle="--", linewidth=1, label=f"принято k = {chosen}")
+        ax.set_xticks(ks)
+        ax.set_xlabel("k")
+        ax.set_title(title)
+        ax.text(
+            0.98,
+            0.95,
+            note,
+            transform=ax.transAxes,
+            fontsize=8,
+            color="#555555",
+            ha="right",
+            va="top",
+        )
+        ax.legend(frameon=False, fontsize=8, loc="best")
+    flat[-1].axis("off")
+    fig.suptitle("Влияние числа кластеров на качество разбиения, метод Уорда", y=1.02)
+    fig.tight_layout()
+    fig.savefig(path, bbox_inches="tight")
+    plt.close(fig)
 
 
 def fit_kmeans(data: np.ndarray, k: int, seed: int = RANDOM_STATE) -> KMeans:
@@ -754,6 +951,7 @@ def main() -> None:
                 "silhouette": subsample_silhouette(x, labels, sil_idx),
                 "davies_bouldin": float(davies_bouldin_score(x, labels)),
                 "calinski_harabasz": float(calinski_harabasz_score(x, labels)),
+                "ari": float(adjusted_rand_score(df["Class"].to_numpy(), labels)),
             }
         )
         models[k] = model
@@ -761,7 +959,8 @@ def main() -> None:
             f"k={k}: inertia={scan[-1]['inertia']:.1f}, "
             f"sil={scan[-1]['silhouette']:.4f}, "
             f"DB={scan[-1]['davies_bouldin']:.3f}, "
-            f"CH={scan[-1]['calinski_harabasz']:.1f}"
+            f"CH={scan[-1]['calinski_harabasz']:.1f}, "
+            f"ARI={scan[-1]['ari']:.3f}"
         )
     selection = choose_k(scan)
     k = int(selection["k"])
@@ -780,6 +979,33 @@ def main() -> None:
     hier_model = AgglomerativeClustering(n_clusters=k, linkage="ward")
     hier_raw = hier_model.fit_predict(x_hier)
     hier_matched = match_labels(km_labels[hier_idx], hier_raw)
+    y_hier = df.iloc[hier_idx]["Class"].to_numpy()
+    ward_k_scan = []
+    for ward_k in K_RANGE:
+        ward_labels = fcluster(linkage_matrix, t=ward_k, criterion="maxclust")
+        compact_rows = cluster_compactness(x_hier, ward_labels)
+        distances = centroid_distance_matrix(x_hier, ward_labels).to_numpy()
+        off = distances.copy()
+        np.fill_diagonal(off, np.nan)
+        ward_k_scan.append(
+            {
+                "k": int(ward_k),
+                "silhouette": float(silhouette_score(x_hier, ward_labels)),
+                "mean_distance_to_center": float(
+                    np.average(
+                        [row["mean_distance_to_center"] for row in compact_rows],
+                        weights=[row["n"] for row in compact_rows],
+                    )
+                ),
+                "min_centroid_distance": float(np.nanmin(off)),
+                "dunn": float(dunn_index(x_hier, ward_labels)),
+                "ari": float(adjusted_rand_score(y_hier, ward_labels)),
+            }
+        )
+        print(
+            f"ward k={ward_k}: sil={ward_k_scan[-1]['silhouette']:.4f}, "
+            f"dunn={ward_k_scan[-1]['dunn']:.3f}, ARI={ward_k_scan[-1]['ari']:.3f}"
+        )
 
     fig, ax = plt.subplots(figsize=(11, 5.5))
     # Порог цвета — между слиянием 4→3 и 3→2, чтобы на дереве читались три группы.
@@ -880,7 +1106,7 @@ def main() -> None:
         )
     km_compact = cluster_compactness(x, km_labels)
     km_distances = centroid_distance_matrix(x, km_labels)
-    positive = km_distances.to_numpy()
+    positive = km_distances.to_numpy().copy()
     np.fill_diagonal(positive, np.nan)
 
     # Метрики иерархии и k-средних на одной подвыборке
@@ -952,30 +1178,18 @@ def main() -> None:
     fig.savefig(FIG / "14_centers_heatmap.png", bbox_inches="tight")
     plt.close(fig)
 
-    # Боксплоты ключевых признаков по кластерам
-    key_features = kept[: min(4, len(kept))]
-    fig, axes = plt.subplots(1, len(key_features), figsize=(3.3 * len(key_features), 4.6), sharey=False)
-    if len(key_features) == 1:
-        axes = [axes]
-    long_rows = df[key_features].copy()
-    long_rows["Кластер"] = km_labels.astype(str)
-    for ax, feature in zip(axes, key_features):
-        sns.boxplot(
-            data=long_rows,
-            x="Кластер",
-            y=feature,
-            ax=ax,
-            color="#4C78A8",
-            fliersize=1,
-            linewidth=0.6,
-        )
-        ax.set_title(RU.get(feature, feature))
-        ax.set_xlabel("Кластер")
-        ax.set_ylabel("")
-    fig.suptitle("Распределения признаков внутри кластеров k-средних", y=1.03)
-    fig.tight_layout()
-    fig.savefig(FIG / "15_box_by_cluster.png", bbox_inches="tight")
-    plt.close(fig)
+    save_cluster_boxplots(
+        FIG / "15_box_by_cluster.png",
+        df[kept],
+        km_labels,
+        "Ящики с усами по кластерам k-средних, исходные единицы",
+    )
+    save_cluster_boxplots(
+        FIG / "23_box_ward.png",
+        df.iloc[hier_idx][kept].reset_index(drop=True),
+        hier_matched,
+        "Ящики с усами по кластерам метода Уорда, исходные единицы",
+    )
 
     significance = kruskal_table(df[kept], km_labels)
     significance_all = kruskal_table(df[feature_names], km_labels)
@@ -1029,6 +1243,19 @@ def main() -> None:
 
     outliers = outlier_by_class(df[feature_names], df["Class"])
     anova_rows = anova_by_class(df[feature_names], df["Class"])
+    anova_by_feature = {row["feature"]: row for row in anova_rows}
+    desc_by_feature = {row["feature"]: row for row in desc_rows}
+    vif_by_feature = variance_inflation(df[kept])
+    selected_profile = [
+        {
+            "feature": feature,
+            "vif": vif_by_feature[feature],
+            "eta2": anova_by_feature[feature]["eta2"],
+            "skew": desc_by_feature[feature]["skew"],
+        }
+        for feature in kept
+    ]
+    selected_profile.sort(key=lambda row: row["eta2"], reverse=True)
     medians_raw = (
         df[kept]
         .assign(cluster=km_labels)
@@ -1126,6 +1353,8 @@ def main() -> None:
     fig.tight_layout()
     fig.savefig(FIG / "16_k_influence.png", bbox_inches="tight")
     plt.close(fig)
+    save_elbow(FIG / "21_elbow.png", scan, int(selection["knee_k"]), k)
+    save_ward_k_figure(FIG / "25_ward_k.png", ward_k_scan, k)
 
     fig, ax = plt.subplots(figsize=(7.5, 4.4))
     ax.bar(
@@ -1169,6 +1398,12 @@ def main() -> None:
     )
     class_grid.fig.savefig(FIG / "18_categorized_by_class.png", bbox_inches="tight")
     plt.close(class_grid.fig)
+    save_class_distribution(
+        FIG / "24_class_by_cluster.png",
+        composition_km,
+        composition_hier,
+        [row["class"] for row in classes.to_dict(orient="records")],
+    )
 
     scaler_info = [
         {"feature": feature, "mean": float(mu), "std": float(sigma)}
@@ -1204,12 +1439,14 @@ def main() -> None:
         "corr_pairs": corr_pairs[:16],
         "kept": kept,
         "dropped": dropped,
+        "selected_profile": selected_profile,
         "kept_ru": {feature: RU_LONG.get(feature, feature) for feature in kept},
         "scaler": scaler_info,
         "pca_variance_ratio": [float(v) for v in pca_var],
         "pca_loadings": loadings.reset_index().rename(columns={"index": "feature"}).to_dict(orient="records"),
         "categorized_axes": {"x": cat_feature_x, "y": cat_feature_y},
         "k_scan": scan,
+        "ward_k_scan": ward_k_scan,
         "k_selection": selection,
         "k": k,
         "silhouette_sample_n": int(len(sil_idx)),
@@ -1244,6 +1481,7 @@ def main() -> None:
     centers_raw.round(4).to_csv(RES / "centers_kmeans_raw.csv", encoding="utf-8-sig")
     centers_std.round(4).to_csv(RES / "centers_kmeans_std.csv", encoding="utf-8-sig")
     pd.DataFrame(scan).to_csv(RES / "k_scan.csv", index=False, encoding="utf-8-sig")
+    pd.DataFrame(ward_k_scan).to_csv(RES / "ward_k_scan.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(desc_rows).to_csv(RES / "descriptive.csv", index=False, encoding="utf-8-sig")
     pd.DataFrame(normality_rows).to_csv(RES / "normality.csv", index=False, encoding="utf-8-sig")
     print("Saved", RES / "summary.json")
